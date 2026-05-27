@@ -1,1 +1,1 @@
-# github-practice
+# CSS - 403 Milestone 1
