@@ -1,24 +1,50 @@
 package com.example.myapp
 
-import androidx.test.platform.app.InstrumentationRegistry
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.navigation.compose.rememberNavController
 import androidx.test.ext.junit.runners.AndroidJUnit4
-
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-import org.junit.Assert.*
-
-/**
- * Instrumented test, which will execute on an Android device.
- *
- * See [testing documentation](http://d.android.com/tools/testing).
- */
 @RunWith(AndroidJUnit4::class)
-class ExampleInstrumentedTest {
+class AppUITest {
+
+    @get:Rule
+    val composeTestRule = createComposeRule()
+
+    // Test 1: Home screen displays greeting
     @Test
-    fun useAppContext() {
-        // Context of the app under test.
-        val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("com.example.myapp", appContext.packageName)
+    fun homeScreen_displaysGreeting() {
+        composeTestRule.setContent {
+            MaterialTheme {
+                HomeScreen(navController = rememberNavController())
+            }
+        }
+        composeTestRule.onNodeWithText("Good Morning, Name").assertIsDisplayed()
+    }
+
+    // Test 2: Notifications button is visible on home screen
+    @Test
+    fun homeScreen_notificationsButtonExists() {
+        composeTestRule.setContent {
+            MaterialTheme {
+                HomeScreen(navController = rememberNavController())
+            }
+        }
+        composeTestRule.onNodeWithText("Notifications").assertIsDisplayed()
+    }
+
+    // Test 3: Notifications screen displays back button
+    @Test
+    fun notificationsScreen_backButtonExists() {
+        composeTestRule.setContent {
+            MaterialTheme {
+                NotificationsScreen(navController = rememberNavController())
+            }
+        }
+        composeTestRule.onNodeWithContentDescription("Back").assertIsDisplayed()
     }
 }
